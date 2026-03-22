@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Critical: cover full screen before external CSS loads -->
+  <style>
+    #loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; background: #f8f6f3; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <span class="loader-brand">Kairou Smart Scale</span>
+    <div class="loader-bottom">
+      <div id="loader-bar"><div id="loader-bar-fill"></div></div>
+      <span id="loader-percent">0%</span>
+    </div>
+  </div>
+
+  <!-- Fixed Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="site-logo">Kairou</a>
+      <nav class="site-nav">
+        <a href="#cta" class="nav-cta">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero (standalone, 100vh, solid bg) -->
+  <section class="hero-standalone">
+    <img class="hero-image" src="img/hero.jpg" alt="Kairou Smart Scale">
+    <div class="hero-inner">
+      <span class="section-label">001 / The Object</span>
+      <h1 class="hero-heading">
+        <span class="hero-word">Kairou</span>
+        <span class="hero-word">Smart Scale</span>
+      </h1>
+      <p class="hero-tagline">Body intelligence, refined.</p>
+    </div>
+    <div class="scroll-indicator">
+      <span class="scroll-label">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Canvas -->
+  <div class="canvas-wrap" id="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- Marquee 1 — atmospheric, fixed, vertically centred, ghosted 0.15 -->
+  <div id="marquee-1" class="m1-wrap">
+    <div class="m1-text">THE FIRST STEP TO A BETTER YOU &mdash; THE FIRST STEP TO A BETTER YOU &mdash; THE FIRST STEP TO A BETTER YOU &mdash; THE FIRST STEP TO A BETTER YOU &mdash;</div>
+  </div>
+
+  <!-- Marquee 1b — duplicate of marquee-2, below canvas (z-index 5), rightward slide, phase 1 starts at 5% -->
+  <div id="marquee-1b" class="m1b-wrap">
+    <div class="m1b-inner">THE FIRST STEP TO A BETTER YOU</div>
+  </div>
+
+  <!-- Marquee 3 — same text as marquee 1, above canvas, white bg band, faint text -->
+  <div id="marquee-3" class="m3-wrap">
+    <div class="m3-text">THE FIRST STEP TO A BETTER YOU &mdash; THE FIRST STEP TO A BETTER YOU &mdash; THE FIRST STEP TO A BETTER YOU &mdash; THE FIRST STEP TO A BETTER YOU &mdash;</div>
+  </div>
+
+  <!-- Marquee 2 — pre-CTA, clip-reveal, slow rightward drift -->
+  <div id="marquee-2" class="m2-wrap">
+    <div class="m2-inner">THE FIRST STEP TO A BETTER YOU</div>
+  </div>
+
+  <!-- Existing bottom marquee — enters from right, exits left, opacity 0.2 -->
+  <div class="marquee-wrap" id="marquee-wrap">
+    <div class="marquee-text">Kairou Smart Scale&nbsp;&mdash;&nbsp;Know your body&nbsp;&mdash;&nbsp;Kairou Smart Scale&nbsp;&mdash;&nbsp;Know your body&nbsp;&mdash;&nbsp;Kairou Smart Scale&nbsp;&mdash;&nbsp;Know your body&nbsp;&mdash;</div>
+  </div>
+
+  <!-- Scroll Container -->
+  <div id="scroll-container">
+
+    <!--
+      Section timing: enter/leave are percentages of scroll CONTAINER progress (0–100).
+      Physical position is calculated in JS so the section is centred in the
+      viewport at the moment its enter threshold is crossed.
+      Page scroll % ≈ (100 + enter × 11) / 1200 × 100
+        enter=13 → ~20% page | enter=24 → ~30% page | enter=35 → ~40% page
+    -->
+
+    <!-- Feature 1 — slide-left, align-left. Appears at ~20% page scroll -->
+    <section class="scroll-section section-content align-left"
+             data-enter="13" data-leave="40" data-animation="slide-left">
+      <div class="section-inner">
+        <span class="section-label">002 / Measurement</span>
+        <h2 class="section-heading">Know your body, completely.</h2>
+        <p class="section-body">Weight, BMI, body fat, muscle mass and hydration — measured in a single, effortless step.</p>
+      </div>
+    </section>
+
+    <!-- Feature 2 — slide-right, align-right. Appears at ~30% page scroll -->
+    <section class="scroll-section section-content align-right"
+             data-enter="24" data-leave="57" data-animation="slide-right">
+      <div class="section-inner">
+        <span class="section-label">003 / Design</span>
+        <h2 class="section-heading">Nothing superfluous.</h2>
+        <p class="section-body">Every surface refined. Every edge considered. Kairou earns its place in any space.</p>
+      </div>
+    </section>
+
+    <!-- Feature 3 — rotate-in, align-left. Appears at ~40% page scroll -->
+    <section class="scroll-section section-content align-left"
+             data-enter="35" data-leave="78" data-animation="rotate-in">
+      <div class="section-inner">
+        <span class="section-label">004 / Intelligence</span>
+        <h2 class="section-heading">Data that does something.</h2>
+        <p class="section-body">Syncs instantly with your health platforms. Trends over time, not just today's numbers.</p>
+      </div>
+    </section>
+
+    <!--
+      CTA — data-top="96" overrides the auto-formula.
+      96% of 1200vh = 1152vh from container top.
+      Triggers at container p=0.84 (~85.5% page) immediately after m3 fades.
+      CTA enters viewport from below naturally as user scrolls to 100%.
+    -->
+    <section id="cta" class="scroll-section section-cta"
+             data-enter="84" data-leave="100" data-animation="fade-up"
+             data-persist="true" data-top="87">
+      <div class="cta-inner">
+        <span class="section-label">005 / Next Step</span>
+        <h2 class="cta-heading">Ready to begin?</h2>
+        <p class="cta-body">Kairou is available to a limited number of retail and wellness partners this quarter.</p>
+        <a href="#" class="cta-button"><span>Get in Touch</span></a>
+      </div>
+    </section>
+
+  </div><!-- /scroll-container -->
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
